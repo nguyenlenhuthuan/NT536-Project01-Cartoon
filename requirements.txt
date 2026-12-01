@@ -1,0 +1,5 @@
+# Thư viện Python của dự án (ngoài ra cần ffmpeg: brew install ffmpeg)
+opencv-python-headless
+pillow
+numpy
+pyyaml

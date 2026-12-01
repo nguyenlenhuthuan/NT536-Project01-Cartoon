@@ -1,0 +1,25 @@
+# Môi trường + file tạm
+venv/
+__pycache__/
+*.pyc
+.DS_Store
+*.tmp.mp4
+*.tmp.wav
+
+# Kết quả dựng (dựng lại được bằng `python3 build.py`; video cuối > 100 MB nên không đưa lên GitHub)
+output/
+
+# Mảnh đã cắt: sinh ra từ assets/sheets bằng `python3 build.py cut`
+assets/parts/
+
+# Âm thanh tải từ mixkit.co: được dùng trong video nhưng giấy phép KHÔNG cho phát tán riêng các file
+# (xem assets/sfx/NGUON.txt) → không đưa lên kho mã nguồn công khai; ai dựng lại thì tự tải theo link trong NGUON.txt
+assets/sfx/*.wav
+assets/music/
+
+# File tiếng từng câu + thông tin tách câu: SINH RA từ <cảnh>_goc.mp3 bằng `python3 build.py voice`
+assets/voice/*.wav
+assets/voice/*.json
+
+# Ghi chú làm việc nội bộ (không thuộc mã nguồn)
+CLAUDE.md

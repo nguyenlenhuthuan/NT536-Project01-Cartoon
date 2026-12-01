@@ -1,0 +1,286 @@
+# Cấu hình cắt các sheet prop/nền cho cut.py (7 sheet nhân vật vẫn khai báo trong cut.py).
+# Mỗi mục = 1 file trong src/.
+#
+#   mode: components
+#       Tách nền trắng bằng floodFill từ biên ảnh (giống các sheet nhân vật): chỉ phần trắng
+#       thông ra mép ảnh mới bị xoá, vùng trắng kín bên trong (cửa sổ, mây, cánh hoa) được GIỮ.
+#       Sau đó gom các nét nằm gần nhau thành từng mảnh.
+#   dilate: khoảng cách gom (px). Hai nét cách nhau dưới ~dilate px sẽ thành 1 mảnh.
+#       - Chi tiết nhỏ (hoa, đá, chữ...) bị rớt khỏi mảnh lớn  → TĂNG.
+#       - Hai mảnh rời nhau bị dính làm một                     → GIẢM.
+#   min_area: (tuỳ chọn, mặc định 1500) cụm nhỏ hơn số px này sau khi gom bị coi là vụn và bỏ.
+#   clear_white: (tuỳ chọn) danh sách mảnh cần xoá vùng TRẮNG KÍN bên trong, vd. nền trắng kẹt giữa cành cây.
+#       KHÔNG bật cho mảnh có chi tiết trắng thật (mây, cửa sổ, cánh hoa).
+#   rows: tên mảnh. Mỗi dòng = 1 hàng trên sheet (trên → dưới), trong hàng ghi trái → phải.
+#       Hàng được chia theo TÂM dọc của mảnh, nên mảnh cao thấp lệch nhau vẫn vào đúng hàng.
+#       Số tên phải bằng số mảnh tìm được, nếu không cut.py dừng và in danh sách mảnh.
+#
+# Tên mảnh không được trùng nhau kể cả khi chỉ khác hoa/thường (macOS coi là cùng 1 file).
+
+bld_tower.png:
+  mode: components
+  dilate: 25        # chữ trên biển hiệu rời khỏi toà nhà; phải >= 15 mới gom đủ (đã thử 15–81 đều ra 1 mảnh)
+  rows:
+    - [bld_tower]
+
+bld_blue.png:
+  mode: components
+  dilate: 9         # cả toà nhà liền 1 khối
+  rows:
+    - [bld_blue]
+
+props_trees.png:
+  mode: components
+  dilate: 9         # 7 cây rời nhau, không có vụn; từ 31 trở lên thì 2 cây dừa dính nhau
+  rows:
+    - [tree_palm_tall, tree_palm_short, tree_round]
+    - [tree_young, bush_round, hedge_long, grass_tuft]
+
+props_ground.png:
+  mode: components
+  dilate: 9         # hoa/đá/búi cỏ vốn đã liền với gò đất; từ 35 trở lên thì các mảnh dính nhau
+  rows:
+    - [mound_1, cloud_1, cloud_2]
+    - [mound_2, cloud_3, cloud_4]
+    - [road, hedge_flowers]
+    - [sidewalk]
+
+# ---------------------------------------------------------------------------------------------
+#   mode: grid   (cho sheet ký hiệu/biểu tượng xếp thành lưới, nhiều ký hiệu gồm các mảnh rời)
+#       Chia HÀNG theo khe trắng ngang, trong mỗi hàng chia CỘT theo khe trắng dọc; số hàng và số ô mỗi hàng
+#       lấy từ `rows`. Lấy toàn bộ pixel trong ô làm 1 mảnh (zzz, 3 ngôi sao, confetti... không bị vỡ).
+#       Điều kiện: khe trắng giữa 2 ô phải rộng hơn khe trắng bên trong 1 ký hiệu (cut.py in ra 2 số này).
+#       Không dùng `dilate`.
+# Quy ước tên: fx_ = hiệu ứng/cảm xúc, it_ = đồ vật công nghệ & học tập, tree2_ = bộ cây thứ 2.
+
+fx.png:
+  mode: grid
+  rows:
+    - [fx_bulb, fx_qmark_excl, fx_question, fx_exclaim, fx_zzz, fx_anger]
+    - [fx_sweat, fx_sparkles, fx_heart, fx_boom, fx_puff, fx_speedlines]
+    - [fx_speech_bubble, fx_thought_bubble, fx_confetti, fx_notes, fx_badge, fx_fire]
+
+props_tech.png:
+  mode: grid
+  rows:
+    - [it_laptop, it_phone, it_server, it_router, it_cable]
+    - [it_cloud_gear, it_lock, it_shield, it_bug, it_chip]
+    - [it_books, it_coffee, it_gradcap, it_trophy, it_money, it_headset]
+
+props_trees2.png:
+  mode: components
+  dilate: 15
+  clear_white: [tree2_young]     # xoá nền trắng kẹt giữa các cành (chỉ dùng cho mảnh không có chi tiết trắng thật)
+  rows:
+    - [tree2_round_big, tree2_round_small, tree2_palm_tall]
+    - [tree2_palm_short, tree2_young, tree2_bushrow]
+
+props_tree3.png:
+  mode: components
+  dilate: 15
+  rows:
+    - [tree3_big]            # cây to thân nghiêng, tán rộng (dùng làm tán cây tiền cảnh)
+
+# ---------------------------------------------------------------------------------------------
+#   mode: backdrop   (cho ảnh NỀN vẽ kín cả khung: trời + mặt đất, không có nền trắng)
+#       Chỉ tách bầu trời: lấy màu trời ở mép trên, loang từ mép trên qua các pixel gần màu đó rồi xoá.
+#       tol: sai số màu cho phép (mặc định 20). Mảnh giữ nguyên kích thước ảnh gốc. `rows` chỉ có 1 tên.
+#       cut.py in ra màu trời (RGB) để cảnh tô lại lớp trời đúng màu.
+# Quy ước tên: bg_ = ảnh nền cả khung.
+
+bg_road.png:
+  mode: backdrop
+  tol: 20
+  rows:
+    - [bg_road]              # đồng cỏ + con đường uốn lượn + hàng bụi ở chân trời (đã tách trời)
+
+
+# ---------------------------------------------------------------------------------------------
+#   mode: full   (cho ảnh NỀN vẽ kín cả khung mà không tách gì: cảnh trong nhà, không có trời) – giữ nguyên ảnh. `rows` chỉ có 1 tên.
+
+bg_classroom.png:            # cảnh "Bản đồ 12 ngành": lớp học, bảng trắng trống lệch phải, cửa sổ + logo bên trái, sàn gỗ
+  mode: full
+  rows:
+    - [bg_classroom]
+
+# Phụ kiện cảnh "Bản đồ 12 ngành". Quy ước tên: acc_ = phụ kiện gắn lên nhân vật.
+acc_teacher.png:
+  mode: components
+  dilate: 9
+  clear_white: [acc_glasses]   # 2 tròng kính là vùng trắng bị gọng bao kín → xoá cho trong suốt (thấy mắt nhân vật)
+  rows:
+    - [acc_glasses, armR_pointer, acc_pointer, it_chair]   # kính tròn, tay cầm que chỉ, que chỉ rời, ghế xoay văn phòng
+
+
+# ---------------------------------------------------------------------------------------------
+# HỘI VIẾT PHẦN MỀM (3 cảnh: Kỹ thuật phần mềm, Hệ thống thông tin, Công nghệ thông tin) – thêm ngày 2026-11-24
+
+bg_office.png:               # văn phòng: màn hình TV trắng to bên phải (chỗ hiện thẻ job), bàn lập trình viên bên dưới, tường trái trống
+  mode: full
+  rows:
+    - [bg_office]
+
+bg_meeting.png:              # phòng họp: màn chiếu trắng bên phải, bàn họp + 3 ghế, tường trái trống
+  mode: full
+  rows:
+    - [bg_meeting]
+
+# Phụ kiện đeo lên nhân vật (nhìn chính diện). Băng đô và thẻ nhân viên có màu TRẮNG thật nên không xoá trắng.
+acc_office.png:
+  mode: components
+  dilate: 9
+  clear_white:
+    acc_toolbelt: [0.60, 0.40, 1.0, 1.0]     # chỉ xoá lòng cuộn dây cáp (góc dưới-phải); giữ cờ lê và khoá màu trắng bạc
+  rows:
+    - [acc_headphones, acc_tie, acc_lanyard, acc_toolbelt, acc_hachimaki]
+
+# Đồ vật minh hoạ nghề. Tiền tố jp_ = đồ trang trí cho đoạn Việt Nhật.
+props_jobs1.png:
+  mode: grid
+  clear_white:
+    it_magnifier: all                        # tròng kính lúp trong suốt (soi lên con bọ)
+    it_briefcase: [0.0, 0.0, 1.0, 0.35]      # khe giữa quai xách và thân cặp
+    jp_fuji: [0.0, 0.0, 1.0, 0.28]           # tam giác trong dây treo tranh (giữ đỉnh tuyết trắng)
+    jp_lantern: [0.0, 0.0, 1.0, 0.20]        # khe trong móc treo
+  rows:
+    - [it_gamepad, it_magnifier, it_database, it_clipboard]
+    - [it_briefcase, it_bigbox, jp_fuji, jp_lantern]
+
+# Phụ kiện vẽ lại ngày 2026-11-24 (thay cho thắt lưng đồ nghề và tai nghe cũ bị chê xấu)
+acc_office2.png:
+  mode: components
+  dilate: 9
+  rows:
+    - [acc_cap, acc_bag, acc_headphones2]   # mũ lưỡi trai (CNTT), túi đeo chéo (phương án phụ), tai nghe gọn quai sáng màu (KTPM)
+
+# ---------------------------------------------------------------------------------------------
+# HỘI DỮ LIỆU & AI (3 cảnh: Khoa học máy tính, Trí tuệ nhân tạo, Khoa học dữ liệu) – thêm ngày 2026-11-24
+
+bg_lab.png:                  # phòng nghiên cứu (Khoa học máy tính): tường xanh bạc hà, bảng trắng có khay bút, bàn sách + kệ sách thấp
+  mode: full
+  rows:
+    - [bg_lab]
+
+bg_ailab.png:                # lab AI (Trí tuệ nhân tạo): tường tím, màn hình lớn, bàn có màn hình mạng nơ-ron + tủ máy chủ nhỏ
+  mode: full
+  rows:
+    - [bg_ailab]
+
+bg_dataroom.png:             # phòng "thám tử dữ liệu" (Khoa học dữ liệu): tường cam đào, bảng ghim viền gỗ, bàn có đèn + màn hình biểu đồ
+  mode: full
+  rows:
+    - [bg_dataroom]
+
+# Mũ + robot. Tiền tố bot_ = robot nhỏ đứng cạnh Alex ở cảnh Trí tuệ nhân tạo (bot_sign: giơ bảng trắng trống, chữ do code viết).
+acc_data.png:
+  mode: components
+  dilate: 9
+  rows:
+    - [acc_gradcap, acc_detective, acc_antenna, bot_stand, bot_sign]
+
+# Đồ vật minh hoạ nghề của hội dữ liệu & AI (it_linechart: đường đi XUỐNG – dùng cho cả "biểu đồ sai số" lẫn "doanh thu tụt")
+props_data.png:
+  mode: grid
+  rows:
+    - [it_flask, it_rubik, it_camera, it_brain]
+    - [it_broom, it_barchart, it_linechart, it_piechart]
+    - [it_pipe, it_crystal, it_sheet, it_cart]
+
+# ---------------------------------------------------------------------------------------------
+# HỘI HẠ TẦNG & BẢO MẬT (2 cảnh: Mạng máy tính & Truyền thông dữ liệu, An toàn thông tin) – thêm ngày 2026-11-24
+
+bg_server.png:               # phòng máy chủ (Mạng máy tính): tường xanh ngọc, bảng trắng, bàn laptop + router, 2 tủ rack thấp, cuộn cáp vàng
+  mode: full
+  rows:
+    - [bg_server]
+
+bg_soc.png:                  # phòng giám sát an ninh mạng (An toàn thông tin): tường xanh navy đậm, màn hình lớn, bàn 3 màn hình + đèn báo động
+  mode: full
+  rows:
+    - [bg_soc]
+
+# Mũ, kính, cuộn cáp. Mũ phớt TRẮNG là màu thật (white hat) nên không xoá trắng.
+acc_infra.png:
+  mode: components
+  dilate: 9
+  rows:
+    - [acc_hardhat, acc_whitehat, acc_sunglasses, acc_cablecoil]
+
+# Đồ vật minh hoạ nghề của hội hạ tầng & bảo mật
+props_infra.png:
+  mode: grid
+  rows:
+    - [it_switch, it_firewall, it_button, it_power]
+    - [it_siren, it_footprints, it_flag, it_globe]
+
+# ---------------------------------------------------------------------------------------------
+# HỘI PHẦN CỨNG (2 cảnh: Kỹ thuật máy tính, Thiết kế vi mạch) – thêm ngày 2026-11-24
+
+bg_workshop.png:             # xưởng điện tử (Kỹ thuật máy tính): tường xanh rêu, bàn thợ có bo mạch + máy hiện sóng + hộp linh kiện, hộp đồ nghề đỏ
+  mode: full
+  rows:
+    - [bg_workshop]
+
+bg_cleanroom.png:            # phòng sạch đèn vàng (Thiết kế vi mạch): tường vàng nhạt, kính hiển vi + khay chip, tấm wafer trong vòm kính, máy
+  mode: full
+  rows:
+    - [bg_cleanroom]
+
+# Kính bảo hộ, mỏ hàn, mũ trùm tóc phòng sạch, khẩu trang. Không món nào có màu trắng thuần nên không cần xoá trắng.
+acc_hw.png:
+  mode: components
+  dilate: 9
+  rows:
+    - [acc_goggles, acc_solder, acc_bouffant, acc_mask]
+
+# Đồ vật minh hoạ nghề của hội phần cứng
+props_hw.png:
+  mode: grid
+  clear_white:
+    it_link: all                             # lòng 2 mắt xích bị nét vẽ bao kín → xoá cho trong suốt
+  rows:
+    - [it_robotcar, it_washer, it_car, it_smarthome]
+    - [it_sensor, it_pcb, it_link, it_wafer]
+    - [it_logicgate, it_puzzle, it_calendar, it_factory]
+
+# ---------------------------------------------------------------------------------------------
+# HỘI KINH DOANH & SÁNG TẠO (2 cảnh: Thương mại điện tử, Truyền thông đa phương tiện) + đồ cho cảnh Lưu ý và cảnh Kết – thêm ngày 2026-11-24
+
+bg_warehouse.png:            # kho đóng hàng (Thương mại điện tử): tường hồng san hô, bàn đóng hàng + đèn tròn livestream, kệ thùng thấp
+  mode: full
+  rows:
+    - [bg_warehouse]
+
+bg_studio.png:               # studio quay (Truyền thông đa phương tiện): tường xanh cổ vịt, máy quay, bàn dựng phim, đèn softbox
+  mode: full
+  rows:
+    - [bg_studio]
+
+# Tạp dề, thùng hàng, mũ beret, bảng clap. Không món nào có màu trắng thuần nên không cần xoá trắng.
+acc_biz.png:
+  mode: components
+  dilate: 9
+  rows:
+    - [acc_apron, acc_parcel, acc_beret, acc_clapper]
+
+# Đồ vật minh hoạ của hội kinh doanh & sáng tạo + cảnh Lưu ý + cảnh Kết
+props_biz.png:
+  mode: grid
+  rows:
+    - [it_moon, it_shop, it_megaphone, it_scooter]
+    - [it_tablet, it_video, it_eye, it_stickman]
+    - [it_clock, it_door, it_like, it_codewin]
+
+props_side.png:              # 4 hình cho "chi tiết phụ" ở lớp nền của các cảnh ngành (thêm ngày 2026-11-24): shipper lái xe máy giao hàng
+  mode: components           # (TMĐT), máy ảnh có đèn flash trên chân máy (TTĐPT), khối rubik đã giải xong (KHMT), 1 thùng dữ liệu (HTTT)
+  dilate: 9
+  rows:
+    - [side_shipper, side_camera, side_rubik_done, side_drum]
+
+props_side2.png:             # 5 đạo cụ vẽ lại cho "chi tiết phụ" (2026-11-24): người dùng chê các hình icon nhỏ đem phóng to làm đạo cụ là xấu.
+  mode: components           # rubik 2×2 đã giải xong (KHMT), nhà máy chip có cửa cuốn bên phải (TKVM), cửa an ninh hé mở (ATTT),
+  dilate: 9                  # bảng dữ liệu sạch có dấu tích (KHDL), kính lúp viền mảnh (KTPM)
+  clear_white:
+    side_lens: all           # mặt kính lúp vẽ trắng tinh → xoá cho trong suốt (soi lên con bọ)
+  rows:
+    - [side_rubik2_done, side_fab, side_gate, side_table, side_lens]

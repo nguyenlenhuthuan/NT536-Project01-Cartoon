@@ -1,0 +1,26 @@
+NGUỒN ÂM THANH (tải ngày 2026-11-23 từ mixkit.co)
+
+Hiệu ứng tiếng – thư mục sfx/ – giấy phép "Mixkit Sound Effects Free License":
+  whoosh.wav   ← "Fast whoosh transition"            https://assets.mixkit.co/active_storage/sfx/1490/1490.wav   (nhảy vọt lên / thẻ gom lại)
+  thud.wav     ← "Fast impact blow"                   https://assets.mixkit.co/active_storage/sfx/2655/2655.wav   (đáp đất "đùng")
+  pop.wav      ← "Long pop"                           https://assets.mixkit.co/active_storage/sfx/2358/2358.wav   (thẻ nhỏ bật ra)
+  pop_big.wav  ← "Bubble pop up alert notification"   https://assets.mixkit.co/active_storage/sfx/2357/2357.wav   (nhãn / thẻ lớn bật ra)
+  ting.wav     ← "Service bell"                       https://assets.mixkit.co/active_storage/sfx/931/931.wav     (bóng đèn ý tưởng)
+  boing.wav    ← "Boing hit sound"                    https://assets.mixkit.co/active_storage/sfx/2894/2894.wav   (dấu ?! ngạc nhiên)
+  sparkle.wav  ← "Magic sparkle whoosh"               https://assets.mixkit.co/active_storage/sfx/2350/2350.wav   (sao lấp lánh)
+  shutter.wav  ← "Camera shutter hard click"          https://assets.mixkit.co/active_storage/sfx/1430/1430.wav   (máy ảnh nháy flash) – tải 2026-11-24
+  vroom.wav    ← "Fast bike passing by"               https://assets.mixkit.co/active_storage/sfx/1606/1606.wav   (xe shipper vụt qua) – tải 2026-11-24
+  alarm.wav    ← "Classic short alarm"                https://assets.mixkit.co/active_storage/sfx/993/993.wav     (đèn báo động) – tải 2026-11-24
+  scuttle.wav  ← "Cartoon insect running fast"        https://assets.mixkit.co/active_storage/sfx/37/37.wav       (con bọ bò) – tải 2026-11-24
+  sweep.wav    ← "Sweeping the sidewalk" (cắt 3.30–5.75s)  https://assets.mixkit.co/active_storage/sfx/165/165.wav (chổi quét) – tải 2026-11-24
+  fall.wav     ← "Cartoon falling whistle"            https://assets.mixkit.co/active_storage/sfx/395/395.wav     (thùng dữ liệu rơi) – tải 2026-11-24
+  (đã đổi về wav mono 48 kHz, giảm 4 dB cho khỏi vỡ tiếng)
+
+Nhạc nền – music/nhac_nen.mp3 – giấy phép "Mixkit Stock Music Free License":
+  "Owies Ukulele" (2:40)                              https://assets.mixkit.co/music/1072/1072.mp3
+
+Điều khoản (đọc tại mixkit.co/license ngày 2026-11-23):
+  - Dùng miễn phí cho video YouTube, mạng xã hội, mục đích giáo dục, kể cả thương mại; KHÔNG bắt buộc ghi nguồn.
+  - Không được phát tán riêng các file này (đăng lại như kho âm thanh, hoặc kèm trong mã nguồn công khai), không nhận là của mình,
+    không đăng ký với dịch vụ quản lý bản quyền. Nhạc: không dùng cho CD/DVD, game, phát sóng TV/radio; không remix thành bản nhạc khác.
+  - Nếu video bị báo bản quyền nhạc trên YouTube: Mixkit ghi là chuyển thông tin cho team@mixkit.co để họ hỗ trợ.

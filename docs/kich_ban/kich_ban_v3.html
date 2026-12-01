@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"></head><body style="margin:0">
+<title>Kịch bản video ngành UIT</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
+<style>
+/* Bố cục: một cột đọc, mỗi cảnh là một khối gồm ghi chú dựng hình rồi tới bảng lời thoại. */
+:root { --bg:#F2F6FA; --surface:#FFFFFF; --ink:#1E2D50; --muted:#5A6A8A; --line:#D3DDEA; --accent:#D8402F; --soft:#E8F0F8;
+  --g0:#5A6A8A; --g1:#2468C4; --g2:#7A45B8; --g3:#0E7F86; --g4:#B25A12; --g5:#C2337A;
+  --font:"Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; --mono:ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#0F182C; --surface:#172443; --ink:#E7EDF9; --muted:#9FB0D2; --line:#2C3C66;
+  --accent:#FF8272; --soft:#1E2E55; --g0:#9FB0D2; --g1:#7FB2FF; --g2:#C39BFF; --g3:#5FD3D9; --g4:#F2A65A; --g5:#FF8FC0; color-scheme: dark } }
+:root[data-theme="dark"] { --bg:#0F182C; --surface:#172443; --ink:#E7EDF9; --muted:#9FB0D2; --line:#2C3C66;
+  --accent:#FF8272; --soft:#1E2E55; --g0:#9FB0D2; --g1:#7FB2FF; --g2:#C39BFF; --g3:#5FD3D9; --g4:#F2A65A; --g5:#FF8FC0; color-scheme: dark }
+body { background: var(--bg); color: var(--ink); font: 16px/1.6 var(--font); }
+.wrap { max-width: 980px; margin: 0 auto; padding-block: 28px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; gap: 28px; }
+h1 { font-size: 2rem; line-height: 1.2; font-weight: 800; margin: 0; text-wrap: balance; }
+h2 { font-size: 1.35rem; line-height: 1.25; font-weight: 800; margin: 0; text-wrap: balance; }
+h3 { font-size: .8rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; }
+p { margin: 0; max-width: 68ch; }
+a { color: var(--g1); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.lead { color: var(--muted); }
+.stats { display: flex; flex-wrap: wrap; gap: 10px 28px; }
+.stat b { display: block; font-size: 1.6rem; font-weight: 800; color: var(--accent); font-variant-numeric: tabular-nums; line-height: 1.2; }
+.stat span { font-size: .85rem; color: var(--muted); }
+section { display: flex; flex-direction: column; gap: 14px; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; display: flex; flex-direction: column; gap: 12px; }
+ol, ul { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 6px; max-width: 72ch; }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: .93rem; }
+th { text-align: left; font-size: .75rem; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); font-weight: 700; padding: 6px 10px; border-bottom: 2px solid var(--line); white-space: nowrap; }
+td { padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.toc td:first-child { white-space: nowrap; }
+.lines { min-width: 640px; }
+.lines td.say { font-size: 1rem; min-width: 300px; }
+.chip { display: inline-block; font: 500 .78rem/1.5 var(--mono); background: var(--soft); border-radius: 4px; padding: 0 6px; margin: 0 4px 3px 0; white-space: nowrap; }
+.tag { display: inline-block; font-size: .75rem; font-weight: 700; letter-spacing: .04em; border-radius: 999px; padding: 2px 10px; border: 1.5px solid currentColor; }
+.g0 { color: var(--g0) } .g1 { color: var(--g1) } .g2 { color: var(--g2) } .g3 { color: var(--g3) } .g4 { color: var(--g4) } .g5 { color: var(--g5) }
+.scene { scroll-margin-top: 12px; }
+.scene header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; }
+.scene header .time { margin-left: auto; font: 600 .9rem var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+.meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px 22px; }
+.meta > div { min-width: 0; }
+.meta p { font-size: .93rem; }
+.jobs { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 10px; }
+.job { border-left: 3px solid currentColor; padding: 2px 0 2px 12px; min-width: 0; }
+.job b { color: var(--ink); display: block; }
+.job span { color: var(--ink); font-size: .9rem; }
+.job i { font-style: normal; font: 600 .7rem var(--mono); color: var(--muted); }
+.note { font-size: .9rem; color: var(--muted); }
+</style>
+<div class="wrap">
+<header style="display:flex;flex-direction:column;gap:14px">
+  <h1>Học ngành nào ở UIT thì ra trường ngồi ghế nào?</h1>
+  <p class="lead">Kịch bản tổng thể bản v3 để duyệt (đã sửa 4 câu INTRO và câu kết theo góp ý). Alex dẫn người xem đi qua 12 ngành, mỗi ngành một bối cảnh và một món phụ kiện riêng,
+  kể ra từng vị trí việc làm và việc đó mỗi ngày làm gì.</p>
+  <div class="stats">
+    <div class="stat"><b>9:04</b><span>tổng thời lượng ước tính</span></div>
+    <div class="stat"><b>15</b><span>cảnh</span></div>
+    <div class="stat"><b>75</b><span>câu thoại</span></div>
+    <div class="stat"><b>43</b><span>vị trí việc làm</span></div>
+    <div class="stat"><b>11</b><span>nền mới cần vẽ</span></div>
+  </div>
+  <p class="note">INTRO đã có voice nên dùng thời lượng thật. Các cảnh còn lại ước theo tốc độ đọc đo được từ voice INTRO
+  (số âm tiết × 0.218s + 0.4s nghỉ mỗi câu), cộng 1s chuyển cảnh mỗi ngành và 2s cho thẻ tên mỗi nhóm.
+  Khi có voice thật của từng cảnh thì số sẽ đổi.</p>
+</header>
+
+<section class="panel">
+  <h2>Cần bạn quyết</h2>
+  <ol>
+    <li><b>Độ dài.</b> Mục tiêu là dưới 10 phút. Bản này ước khoảng 9:04, còn dư khoảng 56 giây.
+    Nếu voice thật của các cảnh sau ra dài hơn dự tính, cách cắt ít đau nhất là bỏ câu đùa cuối của vài ngành dài nhất trước, rồi mới tới bớt job.</li>
+    <li><b>Trang phục.</b> Kịch bản chỉ đổi mũ, phụ kiện và đồ cầm tay, không đổi áo. Lý do nằm ở mục Ghi chú dựng hình bên dưới.</li>
+    <li><b>Câu lộ hậu trường ở ngành Truyền thông đa phương tiện.</b> Alex nói thẳng video này là bài tập môn học. Giữ thì vui, bỏ thì video dùng lại được ở chỗ khác.</li>
+    <li><b>Tên công ty thật.</b> Lời thoại chỉ nhắc loại doanh nghiệp (ngân hàng, nhà mạng, sàn thương mại điện tử), không nêu tên công ty nào. Muốn thêm tên thì bạn chọn.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>Dàn ý và mốc thời gian</h2>
+  <div class="scroll panel"><table class="toc">
+    <thead><tr><th class="num">Bắt đầu</th><th>Cảnh</th><th>Nhóm</th><th class="num">Câu</th><th class="num">Job</th><th class="num">Dài</th></tr></thead>
+    <tbody><tr><td class="num">0:00</td><td><a href="#intro">INTRO</a></td><td><span class="tag g0">Mở đầu &amp; kết</span></td><td class="num">7</td><td class="num"></td><td class="num">57s</td></tr><tr><td class="num">0:56</td><td><a href="#ban-do">Bản đồ 12 ngành</a></td><td><span class="tag g0">Mở đầu &amp; kết</span></td><td class="num">2</td><td class="num"></td><td class="num">18s</td></tr><tr><td class="num">1:14</td><td><a href="#ktpm">Kỹ thuật phần mềm</a></td><td><span class="tag g1">Hội viết phần mềm</span></td><td class="num">5</td><td class="num">4</td><td class="num">39s</td></tr><tr><td class="num">1:53</td><td><a href="#httt">Hệ thống thông tin</a></td><td><span class="tag g1">Hội viết phần mềm</span></td><td class="num">5</td><td class="num">4</td><td class="num">44s</td></tr><tr><td class="num">2:36</td><td><a href="#cntt">Công nghệ thông tin</a></td><td><span class="tag g1">Hội viết phần mềm</span></td><td class="num">4</td><td class="num">4</td><td class="num">30s</td></tr><tr><td class="num">3:06</td><td><a href="#khmt">Khoa học máy tính</a></td><td><span class="tag g2">Hội dữ liệu &amp; AI</span></td><td class="num">5</td><td class="num">3</td><td class="num">34s</td></tr><tr><td class="num">3:40</td><td><a href="#ttnt">Trí tuệ nhân tạo</a></td><td><span class="tag g2">Hội dữ liệu &amp; AI</span></td><td class="num">5</td><td class="num">3</td><td class="num">37s</td></tr><tr><td class="num">4:17</td><td><a href="#khdl">Khoa học dữ liệu</a></td><td><span class="tag g2">Hội dữ liệu &amp; AI</span></td><td class="num">5</td><td class="num">3</td><td class="num">32s</td></tr><tr><td class="num">4:49</td><td><a href="#mmt">Mạng máy tính &amp; Truyền thông dữ liệu</a></td><td><span class="tag g3">Hội hạ tầng &amp; bảo mật</span></td><td class="num">6</td><td class="num">5</td><td class="num">44s</td></tr><tr><td class="num">5:33</td><td><a href="#attt">An toàn thông tin</a></td><td><span class="tag g3">Hội hạ tầng &amp; bảo mật</span></td><td class="num">6</td><td class="num">4</td><td class="num">38s</td></tr><tr><td class="num">6:11</td><td><a href="#ktmt">Kỹ thuật máy tính</a></td><td><span class="tag g4">Hội phần cứng</span></td><td class="num">5</td><td class="num">3</td><td class="num">35s</td></tr><tr><td class="num">6:46</td><td><a href="#tkvm">Thiết kế vi mạch</a></td><td><span class="tag g4">Hội phần cứng</span></td><td class="num">5</td><td class="num">3</td><td class="num">34s</td></tr><tr><td class="num">7:20</td><td><a href="#tmdt">Thương mại điện tử</a></td><td><span class="tag g5">Hội kinh doanh &amp; sáng tạo</span></td><td class="num">6</td><td class="num">4</td><td class="num">37s</td></tr><tr><td class="num">7:56</td><td><a href="#ttdpt">Truyền thông đa phương tiện</a></td><td><span class="tag g5">Hội kinh doanh &amp; sáng tạo</span></td><td class="num">5</td><td class="num">3</td><td class="num">42s</td></tr><tr><td class="num">8:38</td><td><a href="#ket">Kết</a></td><td><span class="tag g0">Mở đầu &amp; kết</span></td><td class="num">4</td><td class="num"></td><td class="num">25s</td></tr></tbody></table></div>
+  <p class="note">Mỗi nhóm mở bằng một thẻ tên nhóm 2 giây. Trong mỗi ngành: thẻ tên ngành bật lên, Alex giới thiệu ngành học gì, rồi từng thẻ job hiện ra theo lời thoại.</p>
+</section>
+
+
+<section class="scene panel" id="intro">
+  <header><span class="tag g0">Mở đầu &amp; kết</span><h2>INTRO</h2>
+    <span class="time">0:00 → 0:56 · 57s</span></header>
+  <div class="meta">
+    <div><h3>Bối cảnh</h3><p><span class="chip">bg_road (đã có)</span><br>Sân trường UIT: đồng cỏ, con đường dẫn vào toà nhà, 2 cây hai bên, mây bay.</p></div>
+    <div><h3>Nhân vật</h3><p>Áo polo đen viền đỏ (trang phục gốc).</p></div>
+    <div><h3>Mảnh đã có</h3><p><span class="chip">bg_road</span><span class="chip">bld_tower</span><span class="chip">tree2_young</span><span class="chip">tree2_round_small</span><span class="chip">cloud_1..3</span><span class="chip">fx_bulb</span><span class="chip">fx_qmark_excl</span><span class="chip">fx_sparkles</span></p></div>
+    <div><h3>Cần vẽ thêm</h3><p><span class="chip">không cần vẽ thêm</span></p></div>
+  </div>
+  
+  <div class="scroll"><table class="lines">
+    <thead><tr><th class="num">#</th><th>Mặt / tay</th><th>Trên màn hình</th><th>Lời thoại</th><th class="num">Giây</th></tr></thead>
+    <tbody><tr><td class="num">1</td><td><span class="chip">neutral → grin</span><span class="chip">wave → hang</span></td><td></td><td class="say">Hello cả nhà! Mình là Alex, sinh viên ngành Mạng máy tính và Truyền thông dữ liệu, Trường Đại học Công nghệ Thông tin, Đại học Quốc gia TP.HCM. Tên trường dài vậy nên tụi mình gọi tắt là UIT cho đỡ hụt hơi.</td><td class="num">11.6</td></tr><tr><td class="num">2</td><td><span class="chip">neutral → wink</span><span class="chip">point_building</span></td><td></td><td class="say">Nghe tên là biết rồi ha: trường này chuyên đào tạo mấy thứ dính tới công nghệ thông tin. Toà nhà kính sau lưng mình đó, nhìn công nghệ vậy thôi chứ mạng lâu lâu vẫn yếu như thường.</td><td class="num">8.2</td></tr><tr><td class="num">3</td><td><span class="chip">think</span><span class="chip">think</span></td><td></td><td class="say">Hồi lớp mười hai, mình nghe tên trường thấy oai nên cũng muốn vô, với một cái đầu trống rỗng và một niềm tin sắt đá rằng: học IT là đi sửa máy tính cho cả xóm.</td><td class="num">8.1</td></tr><tr><td class="num">4</td><td><span class="chip">surprised</span><span class="chip">spread</span></td><td></td><td class="say">Rồi mình lật danh sách ngành ra. Mười hai ngành! Lại còn nhiều chương trình khác nhau, nào tiếng Anh, tiên tiến, Việt Nhật. Tay mơ như mình đứng hình đúng ba giây.</td><td class="num">8.5</td></tr><tr><td class="num">5</td><td><span class="chip">nervous</span><span class="chip">hang_shake</span></td><td>Thẻ 12 NGÀNH · NHIỀU CHƯƠNG TRÌNH</td><td class="say">Ngành nào tên cũng hay, ngành nào cũng &#x27;xu hướng tương lai&#x27;. Vậy rốt cuộc chọn cái nào là hợp với mình? Mà học xong thì được ngồi ghế nào, làm cái gì?</td><td class="num">7.9</td></tr><tr><td class="num">6</td><td><span class="chip">grin</span><span class="chip">yeah</span></td><td>fx / thẻ theo bảng SCRIPT của intro.py</td><td class="say">Thì đây! Clip này sinh ra để trả lời đúng câu đó: học từng ngành ở UIT xong, ra trường làm ở vị trí gì. Tất tần tật, không bỏ sót ngành nào.</td><td class="num">8.1</td></tr><tr><td class="num">7</td><td><span class="chip">wink</span><span class="chip">point_viewer</span></td><td></td><td class="say">Các bạn sẵn sàng chưa? Chưa cũng kệ, mình nói luôn đây.</td><td class="num">3.4</td></tr></tbody></table></div>
+  
+</section>
+<section class="scene panel" id="ban-do">
+  <header><span class="tag g0">Mở đầu &amp; kết</span><h2>Bản đồ 12 ngành</h2>
+    <span class="time">0:56 → 1:14 · 18s</span></header>
+  <div class="meta">
+    <div><h3>Bối cảnh</h3><p><span class="chip">bg_classroom</span><br>Lớp học: tường trơn, một bảng trắng to lệch bên phải, sàn gỗ. Alex đứng bên trái như thầy giáo. 12 thẻ tên ngành bật ra trên bảng rồi tự gom thành 5 cụm màu, mỗi cụm một nhãn nhóm.</p></div>
+    <div><h3>Nhân vật</h3><p>Áo polo như INTRO, đeo kính tròn, tay cầm que chỉ.</p></div>
+    <div><h3>Mảnh đã có</h3><p><span class="chip">fx_sparkles</span><span class="chip">fx_speedlines</span><span class="chip">fx_puff</span></p></div>
+    <div><h3>Cần vẽ thêm</h3><p><span class="chip">bg_classroom (lớp học có bảng trắng trống)</span><span class="chip">acc_teacher (kính tròn, tay cầm que chỉ, que chỉ rời, ghế xoay)</span><span class="chip">12 thẻ tên ngành + nhãn 5 hội (vẽ bằng code như thẻ 12 NGÀNH)</span></p></div>
+  </div>
+  
+  <div class="scroll"><table class="lines">
+    <thead><tr><th class="num">#</th><th>Mặt / tay</th><th>Trên màn hình</th><th>Lời thoại</th><th class="num">Giây</th></tr></thead>
+    <tbody><tr><td class="num">1</td><td><span class="chip">grin</span><span class="chip">pointer*</span></td><td>12 thẻ ngành gom thành 5 cụm</td><td class="say">Mười hai ngành nghe thì nhiều, nhưng gom lại chỉ có năm hội thôi. Hội viết phần mềm, hội dữ liệu với AI, hội hạ tầng với bảo mật, hội phần cứng, và hội kinh doanh sáng tạo.</td><td class="num">8.9</td></tr><tr><td class="num">2</td><td><span class="chip">wink</span><span class="chip">point_viewer</span></td><td>3 gạch đầu dòng: Học gì · Ghế nào · Làm gì</td><td class="say">Luật chơi: mỗi ngành mình nói ba thứ. Học cái gì, ra trường ngồi ghế nào, và cái ghế đó mỗi ngày làm gì. Nhanh, gọn, không chèn quảng cáo điện thoại. Rồi, vô!</td><td class="num">8.0</td></tr></tbody></table></div>
+  
+</section>
+<section class="scene panel" id="ktpm">
+  <header><span class="tag g1">Hội viết phần mềm</span><h2>Kỹ thuật phần mềm</h2>
+    <span class="time">1:14 → 1:53 · 39s</span></header>
+  <div class="meta">
+    <div><h3>Bối cảnh</h3><p><span class="chip">bg_office</span><br>Văn phòng công ty phần mềm: bàn dài, màn hình đôi, bảng kanban dán giấy nhớ, cây cảnh sắp chết.</p></div>
+    <div><h3>Nhân vật</h3><p>Tai nghe chụp tai vắt cổ, tay cầm ly cà phê.</p></div>
+    <div><h3>Mảnh đã có</h3><p><span class="chip">it_headset</span><span class="chip">it_coffee</span><span class="chip">it_laptop</span><span class="chip">it_bug</span><span class="chip">it_phone</span></p></div>
+    <div><h3>Cần vẽ thêm</h3><p><span class="chip">bg_office</span><span class="chip">bảng kanban</span></p></div>
+  </div>
+  <div><h3>Thẻ job hiện trên màn hình</h3><div class="jobs"><div class="job g1"><b>Developer (Frontend / Backend / Mobile)</b><span>Viết ra cái app: phần bạn nhìn thấy, phần chạy ngầm phía sau, và bản trên điện thoại.</span> <i>trang tuyển sinh</i></div><div class="job g1"><b>QA / Tester</b><span>Tìm lỗi trước khi người dùng tìm ra: viết kịch bản test, thử, ghi lại bằng chứng.</span> <i>thực tế</i></div><div class="job g1"><b>Game Developer</b><span>Lập trình game. UIT có hẳn hướng Phát triển Game trong ngành này.</span> <i>trang tuyển sinh</i></div><div class="job g1"><b>Tech Lead</b><span>Dẫn dắt kỹ thuật cho cả nhóm: chốt cách làm, review code, gỡ chỗ kẹt.</span> <i>thực tế</i></div></div></div>
+  <div class="scroll"><table class="lines">
+    <thead><tr><th class="num">#</th><th>Mặt / tay</th><th>Trên màn hình</th><th>Lời thoại</th><th class="num">Giây</th></tr></thead>
+    <tbody><tr><td class="num">1</td><td><span class="chip">grin</span><span class="chip">wave</span></td><td>Thẻ tên ngành</td><td class="say">Mở màn là Kỹ thuật phần mềm, ngành đông dân nhất làng. Học đủ một vòng đời của cái app: phân tích, thiết kế, viết code, kiểm thử, rồi nuôi nó tới già.</td><td class="num">7.6</td></tr><tr><td class="num">2</td><td><span class="chip">neutral</span><span class="chip">point_building</span></td><td>Thẻ job: Developer + it_laptop</td><td class="say">Ra trường phổ biến nhất là Developer. Frontend lo cái bạn nhìn thấy, Backend lo cái bạn không thấy mà sập là biết liền, Mobile thì lo cái app trong điện thoại bạn.</td><td class="num">8.9</td></tr><tr><td class="num">3</td><td><span class="chip">think</span><span class="chip">think</span></td><td>Thẻ job: QA / Tester + it_bug</td><td class="say">Kế bên là QA, hay Tester: nghề được trả lương để bắt lỗi người khác. Nghe sướng, nhưng phải bắt có tâm, có bằng chứng, có kịch bản test đàng hoàng.</td><td class="num">7.6</td></tr><tr><td class="num">4</td><td><span class="chip">grin</span><span class="chip">yeah</span></td><td>Thẻ job: Game Developer + fx_sparkles</td><td class="say">UIT còn có hẳn hướng Phát triển Game. Tức là có người đi làm mà sếp hỏi chơi game chưa em, là hỏi thiệt.</td><td class="num">6.1</td></tr><tr><td class="num">5</td><td><span class="chip">wink</span><span class="chip">hang</span></td><td>Thẻ job: Tech Lead + it_coffee</td><td class="say">Lên vài năm thì thành Tech Lead: code ít lại, họp nhiều lên, và bắt đầu nói câu để anh review cái này.</td><td class="num">5.6</td></tr></tbody></table></div>
+  <p class="note">Nguồn nghề nghiệp: <a href="https://tuyensinh.uit.edu.vn/nganh-dao-tao/nganh-ky-thuat-phan-mem">tuyensinh.uit.edu.vn/nganh-dao-tao/nganh-ky-thuat-phan-mem</a></p>
+</section>
+<section class="scene panel" id="httt">
+  <header><span class="tag g1">Hội viết phần mềm</span><h2>Hệ thống thông tin</h2>
+    <span class="time">1:53 → 2:36 · 44s</span></header>
+  <div class="meta">
+    <div><h3>Bối cảnh</h3><p><span class="chip">bg_meeting</span><br>Phòng họp: bảng trắng vẽ sơ đồ quy trình rối như mì, màn chiếu, bàn họp.</p></div>
+    <div><h3>Nhân vật</h3><p>Cà vạt + thẻ nhân viên đeo cổ.</p></div>
+    <div><h3>Mảnh đã có</h3><p><span class="chip">it_books</span><span class="chip">it_laptop</span><span class="chip">fx_question</span><span class="chip">fx_speech_bubble</span></p></div>
+    <div><h3>Cần vẽ thêm</h3><p><span class="chip">bg_meeting</span><span class="chip">cà vạt + thẻ nhân viên</span><span class="chip">tủ hồ sơ / trụ cơ sở dữ liệu</span></p></div>
+  </div>
+  <div><h3>Thẻ job hiện trên màn hình</h3><div class="jobs"><div class="job g1"><b>Business Analyst (BA)</b><span>Hỏi yêu cầu, vẽ quy trình, viết tài liệu để đội dev làm đúng cái khách cần.</span> <i>trang tuyển sinh</i></div><div class="job g1"><b>Database Administrator (DBA)</b><span>Giữ kho dữ liệu của công ty: tối ưu khi chậm, sao lưu, phục hồi khi có chuyện.</span> <i>trang tuyển sinh</i></div><div class="job g1"><b>Tư vấn triển khai ERP</b><span>Đưa phần mềm quản lý tổng thể về doanh nghiệp, chỉnh cho hợp, rồi dạy mọi người dùng.</span> <i>thực tế</i></div><div class="job g1"><b>Quản lý dự án / CIO</b><span>Lo tiến độ, con người, ngân sách của dự án; CIO là giám đốc công nghệ thông tin.</span> <i>trang tuyển sinh</i></div></div></div>
+  <div class="scroll"><table class="lines">
+    <thead><tr><th class="num">#</th><th>Mặt / tay</th><th>Trên màn hình</th><th>Lời thoại</th><th class="num">Giây</th></tr></thead>
+    <tbody><tr><td class="num">1</td><td><span class="chip">neutral</span><span class="chip">spread</span></td><td>2 bong bóng thoại cãi nhau + fx_question</td><td class="say">Hệ thống thông tin là ngành đứng giữa hai thế giới. Một bên là dân kinh doanh nói anh cần cái hệ thống nó thông minh thông minh. Bên kia là dân code hỏi lại: thông minh là sao anh?</td><td class="num">9.1</td></tr><tr><td class="num">2</td><td><span class="chip">grin</span><span class="chip">point_building</span></td><td>Thẻ job: Business Analyst</td><td class="say">Người phiên dịch giữa hai bên gọi là Business Analyst, BA. Đi hỏi yêu cầu, vẽ quy trình, viết tài liệu, để dev làm đúng cái khách cần chứ không phải cái khách nói.</td><td class="num">8.9</td></tr><tr><td class="num">3</td><td><span class="chip">think</span><span class="chip">think</span></td><td>Thẻ job: DBA + trụ cơ sở dữ liệu</td><td class="say">Thứ hai là Database Administrator, người giữ kho dữ liệu của công ty. Dữ liệu chạy chậm thì tối ưu. Dữ liệu mất thì cầu trời là hôm qua đã sao lưu.</td><td class="num">8.7</td></tr><tr><td class="num">4</td><td><span class="chip">neutral</span><span class="chip">point_building</span></td><td>Thẻ job: Tư vấn triển khai ERP</td><td class="say">Thứ ba là tư vấn triển khai ERP: đem một phần mềm quản lý to đùng về cho doanh nghiệp, rồi dạy cả công ty xài. Kiên nhẫn là kỹ năng chính.</td><td class="num">8.0</td></tr><tr><td class="num">5</td><td><span class="chip">wink</span><span class="chip">hang</span></td><td>Thẻ job: Quản lý dự án / CIO + it_phone reo</td><td class="say">Đi đủ lâu thì lên quản lý dự án, hoặc CIO, giám đốc công nghệ thông tin. Lúc đó hệ thống sập không phải bạn sửa, nhưng bạn là người bị gọi.</td><td class="num">7.8</td></tr></tbody></table></div>
+  <p class="note">Nguồn nghề nghiệp: <a href="https://tuyensinh.uit.edu.vn/nganh-dao-tao/nganh-he-thong-thong-tin">tuyensinh.uit.edu.vn/nganh-dao-tao/nganh-he-thong-thong-tin</a></p>
+</section>
+<section class="scene panel" id="cntt">
+  <header><span class="tag g1">Hội viết phần mềm</span><h2>Công nghệ thông tin</h2>
+    <span class="time">2:36 → 3:06 · 30s</span></header>
+  <div class="meta">
+    <div><h3>Bối cảnh</h3><p><span class="chip">bg_office</span><br>Dùng lại văn phòng, đổi góc máy; nửa sau thêm poster núi Phú Sĩ và đèn lồng cho đoạn Việt Nhật.</p></div>
+    <div><h3>Nhân vật</h3><p>Thắt lưng đồ nghề đa năng; đoạn Việt Nhật đổi sang băng đô Nhật.</p></div>
+    <div><h3>Mảnh đã có</h3><p><span class="chip">it_laptop</span><span class="chip">it_phone</span><span class="chip">it_server</span><span class="chip">it_books</span><span class="chip">fx_sweat</span></p></div>
+    <div><h3>Cần vẽ thêm</h3><p><span class="chip">thắt lưng đồ nghề</span><span class="chip">băng đô Nhật</span><span class="chip">poster Phú Sĩ + đèn lồng</span></p></div>
+  </div>
+  <div><h3>Thẻ job hiện trên màn hình</h3><div class="jobs"><div class="job g1"><b>Web / App Developer</b><span>Làm web, app, nền tảng số cho doanh nghiệp.</span> <i>trang tuyển sinh</i></div><div class="job g1"><b>Triển khai &amp; vận hành hệ thống</b><span>Cài đặt, tích hợp, giữ cho hệ thống thông tin của tổ chức chạy ổn.</span> <i>trang tuyển sinh</i></div><div class="job g1"><b>Tư vấn giải pháp</b><span>Nghe bài toán của khách, đề xuất nên dùng công nghệ gì, điều phối dự án.</span> <i>trang tuyển sinh</i></div><div class="job g1"><b>Kỹ sư cầu nối (BrSE)</b><span>Chương trình Việt Nhật: đứng giữa khách Nhật và đội dev Việt, dịch cả ngôn ngữ lẫn yêu cầu.</span> <i>thực tế</i></div></div></div>
+  <div class="scroll"><table class="lines">
+    <thead><tr><th class="num">#</th><th>Mặt / tay</th><th>Trên màn hình</th><th>Lời thoại</th><th class="num">Giây</th></tr></thead>
+    <tbody><tr><td class="num">1</td><td><span class="chip">grin</span><span class="chip">spread</span></td><td>Thẻ tên ngành + 5 icon: code, dữ liệu, mạng, khoá, AI</td><td class="say">Công nghệ thông tin, cái tên nghe chung chung nhất trường, và đúng là nó chung thiệt: lập trình, cơ sở dữ liệu, mạng, bảo mật, AI, mỗi thứ một ít.</td><td class="num">7.4</td></tr><tr><td class="num">2</td><td><span class="chip">neutral</span><span class="chip">point_building</span></td><td>3 thẻ job bật lần lượt</td><td class="say">Nhờ vậy ra trường rất linh hoạt: làm web, làm app, triển khai và vận hành hệ thống cho doanh nghiệp, hoặc làm tư vấn giải pháp, tức là người nghe khách than rồi chỉ ra nên xài cái gì.</td><td class="num">9.1</td></tr><tr><td class="num">3</td><td><span class="chip">surprised</span><span class="chip">spread</span></td><td>Đổi băng đô Nhật + poster Phú Sĩ; thẻ job: BrSE</td><td class="say">Điểm đặc biệt là chương trình Việt Nhật: học IT kèm tiếng Nhật. Ra trường làm kỹ sư cầu nối, đứng giữa khách Nhật và đội dev Việt.</td><td class="num">6.7</td></tr><tr><td class="num">4</td><td><span class="chip">nervous</span><span class="chip">hang_shake</span></td><td>fx_sweat</td><td class="say">Nghề này nghe rất sang, cho tới khi bạn phải dịch câu khách muốn đổi yêu cầu sao cho cả đội dev không khóc.</td><td class="num">5.6</td></tr></tbody></table></div>
+  <p class="note">Nguồn nghề nghiệp: <a href="https://tuyensinh.uit.edu.vn/nganh-dao-tao/nganh-cong-nghe-thong-tin">tuyensinh.uit.edu.vn/nganh-dao-tao/nganh-cong-nghe-thong-tin</a></p>
+</section>
+<section class="scene panel" id="khmt">
+  <header><span class="tag g2">Hội dữ liệu &amp; AI</span><h2>Khoa học máy tính</h2>
+    <span class="time">3:06 → 3:40 · 34s</span></header>
+  <div class="meta">
+    <div><h3>Bối cảnh</h3><p><span class="chip">bg_lab</span><br>Phòng nghiên cứu: bảng đen kín công thức, kệ sách, cửa sổ nhìn ra sân trường.</p></div>
+    <div><h3>Nhân vật</h3><p>Kính gọng tròn, tay cầm phấn.</p></div>
+    <div><h3>Mảnh đã có</h3><p><span class="chip">it_books</span><span class="chip">fx_bulb</span><span class="chip">fx_thought_bubble</span><span class="chip">it_gradcap</span></p></div>
+    <div><h3>Cần vẽ thêm</h3><p><span class="chip">bg_lab</span><span class="chip">kính gọng tròn</span><span class="chip">viên phấn</span></p></div>
+  </div>
+  <div><h3>Thẻ job hiện trên màn hình</h3><div class="jobs"><div class="job g2"><b>Research Engineer (R&amp;D)</b><span>Đọc nghiên cứu mới, thử nghiệm, biến ý tưởng thành thứ chạy được trong sản phẩm.</span> <i>trang tuyển sinh</i></div><div class="job g2"><b>Kỹ sư giải pháp cho bài toán khó</b><span>Làm phần lõi cần thuật toán: tìm kiếm, gợi ý, tối ưu, xử lý ảnh và ngôn ngữ.</span> <i>trang tuyển sinh</i></div><div class="job g2"><b>Giảng viên / nghiên cứu viên</b><span>Học tiếp sau đại học rồi nghiên cứu, giảng dạy ở trường và viện.</span> <i>trang tuyển sinh</i></div></div></div>
+  <div class="scroll"><table class="lines">
+    <thead><tr><th class="num">#</th><th>Mặt / tay</th><th>Trên màn hình</th><th>Lời thoại</th><th class="num">Giây</th></tr></thead>
+    <tbody><tr><td class="num">1</td><td><span class="chip">think</span><span class="chip">think</span></td><td>Thẻ tên ngành + fx_thought_bubble</td><td class="say">Khoa học máy tính là ngành hỏi tại sao nhiều nhất trường. Người ta xài thuật toán, còn ngành này ngồi nghĩ ra thuật toán.</td><td class="num">5.8</td></tr><tr><td class="num">2</td><td><span class="chip">neutral</span><span class="chip">point_building</span></td><td>Bảng đen: 4 nhánh rẽ</td><td class="say">Học nặng thuật toán với toán, rồi rẽ nhánh: trí tuệ nhân tạo, xử lý ngôn ngữ tự nhiên, thị giác máy tính.</td><td class="num">5.4</td></tr><tr><td class="num">3</td><td><span class="chip">grin</span><span class="chip">point_building</span></td><td>Thẻ job: Research Engineer + fx_bulb</td><td class="say">Ra trường, đường thứ nhất là vô phòng nghiên cứu phát triển của công ty, làm Research Engineer: biến bài báo khoa học thành thứ chạy được.</td><td class="num">6.9</td></tr><tr><td class="num">4</td><td><span class="chip">neutral</span><span class="chip">spread</span></td><td>Thẻ job: Kỹ sư giải pháp</td><td class="say">Đường thứ hai là làm kỹ sư cho mấy bài toán khó: tìm kiếm, gợi ý, tối ưu. Mấy chỗ mà code chạy được là chưa đủ, phải chạy nhanh.</td><td class="num">6.9</td></tr><tr><td class="num">5</td><td><span class="chip">wink</span><span class="chip">hang</span></td><td>Thẻ job: Giảng viên + it_gradcap</td><td class="say">Đường thứ ba là học lên thạc sĩ, tiến sĩ, rồi quay lại dạy tụi mình. Vòng tuần hoàn của tri thức.</td><td class="num">5.4</td></tr></tbody></table></div>
+  <p class="note">Nguồn nghề nghiệp: <a href="https://tuyensinh.uit.edu.vn/nganh-dao-tao/nganh-khoa-hoc-may-tinh">tuyensinh.uit.edu.vn/nganh-dao-tao/nganh-khoa-hoc-may-tinh</a></p>
+</section>
+<section class="scene panel" id="ttnt">
+  <header><span class="tag g2">Hội dữ liệu &amp; AI</span><h2>Trí tuệ nhân tạo</h2>
+    <span class="time">3:40 → 4:17 · 37s</span></header>
+  <div class="meta">
+    <div><h3>Bối cảnh</h3><p><span class="chip">bg_lab</span><br>Dùng lại phòng nghiên cứu, thay bảng đen bằng màn hình vẽ mạng nơ-ron; có một robot nhỏ đứng cạnh.</p></div>
+    <div><h3>Nhân vật</h3><p>Đứng cạnh robot nhỏ (robot bắt chước dáng tay của Alex).</p></div>
+    <div><h3>Mảnh đã có</h3><p><span class="chip">it_chip</span><span class="chip">it_cloud_gear</span><span class="chip">fx_sparkles</span><span class="chip">fx_zzz</span><span class="chip">fx_sweat</span></p></div>
+    <div><h3>Cần vẽ thêm</h3><p><span class="chip">robot nhỏ</span><span class="chip">màn hình mạng nơ-ron</span><span class="chip">biểu đồ loss đi xuống</span></p></div>
+  </div>
+  <div><h3>Thẻ job hiện trên màn hình</h3><div class="jobs"><div class="job g2"><b>AI / Machine Learning Engineer</b><span>Gom và làm sạch dữ liệu, huấn luyện mô hình, đo xem nó đoán đúng tới đâu.</span> <i>trang tuyển sinh</i></div><div class="job g2"><b>MLOps Engineer</b><span>Đưa mô hình ra chạy thật, theo dõi, cập nhật khi nó bắt đầu đoán sai.</span> <i>trang tuyển sinh</i></div><div class="job g2"><b>Kỹ sư NLP / Computer Vision</b><span>Chuyên ngôn ngữ hoặc hình ảnh: chatbot, dịch máy, camera nhận diện.</span> <i>trang tuyển sinh</i></div></div></div>
+  <div class="scroll"><table class="lines">
+    <thead><tr><th class="num">#</th><th>Mặt / tay</th><th>Trên màn hình</th><th>Lời thoại</th><th class="num">Giây</th></tr></thead>
+    <tbody><tr><td class="num">1</td><td><span class="chip">surprised</span><span class="chip">spread</span></td><td>Thẻ tên ngành + robot bật ra</td><td class="say">Trí tuệ nhân tạo, ngành hot tới mức phụ huynh cũng biết tên. Học máy học, học sâu, xử lý ngôn ngữ, thị giác máy tính. Nói gọn là dạy máy làm việc của người.</td><td class="num">8.0</td></tr><tr><td class="num">2</td><td><span class="chip">grin</span><span class="chip">point_building</span></td><td>Thẻ job: AI / ML Engineer + biểu đồ loss</td><td class="say">Nghề chính là AI Engineer, hay Machine Learning Engineer: gom dữ liệu, huấn luyện mô hình, rồi ngồi nhìn biểu đồ sai số đi xuống như nhìn con mình lớn.</td><td class="num">8.5</td></tr><tr><td class="num">3</td><td><span class="chip">tired</span><span class="chip">hang</span></td><td>Thanh tiến độ: 80% dọn dữ liệu</td><td class="say">Thực tế thì phần lớn thời gian là dọn dữ liệu. Phần còn lại là than về chuyện dọn dữ liệu.</td><td class="num">5.0</td></tr><tr><td class="num">4</td><td><span class="chip">neutral</span><span class="chip">point_building</span></td><td>Thẻ job: MLOps + Kỹ sư NLP / Computer Vision</td><td class="say">Có thêm MLOps: người đưa mô hình ra chạy thật, canh cho nó không ngáo sau ba tháng. Và kỹ sư chuyên ngôn ngữ hoặc hình ảnh, mấy bạn đứng sau chatbot với camera nhận diện.</td><td class="num">9.6</td></tr><tr><td class="num">5</td><td><span class="chip">wink</span><span class="chip">point_viewer</span></td><td>Robot giơ bảng: tự làm bài đi</td><td class="say">Và không, học AI không phải để AI làm bài giùm. Ít nhất là thầy cô mong vậy.</td><td class="num">4.8</td></tr></tbody></table></div>
+  <p class="note">Nguồn nghề nghiệp: <a href="https://tuyensinh.uit.edu.vn/nganh-dao-tao/nganh-tri-tue-nhan-tao">tuyensinh.uit.edu.vn/nganh-dao-tao/nganh-tri-tue-nhan-tao</a></p>
+</section>
+<section class="scene panel" id="khdl">
+  <header><span class="tag g2">Hội dữ liệu &amp; AI</span><h2>Khoa học dữ liệu</h2>
+    <span class="time">4:17 → 4:49 · 32s</span></header>
+  <div class="meta">
+    <div><h3>Bối cảnh</h3><p><span class="chip">bg_dataroom</span><br>Phòng thám tử: tường dán biểu đồ, ghim và chỉ đỏ nối các con số, đèn bàn.</p></div>
+    <div><h3>Nhân vật</h3><p>Mũ thám tử + kính lúp.</p></div>
+    <div><h3>Mảnh đã có</h3><p><span class="chip">it_money</span><span class="chip">it_server</span><span class="chip">fx_exclaim</span><span class="chip">fx_bulb</span></p></div>
+    <div><h3>Cần vẽ thêm</h3><p><span class="chip">bg_dataroom</span><span class="chip">mũ thám tử</span><span class="chip">kính lúp</span><span class="chip">3 biểu đồ (cột, đường, tròn)</span></p></div>
+  </div>
+  <div><h3>Thẻ job hiện trên màn hình</h3><div class="jobs"><div class="job g2"><b>Data Analyst</b><span>Trả lời câu hỏi kinh doanh bằng số liệu: truy vấn, làm báo cáo, vẽ biểu đồ.</span> <i>trang tuyển sinh</i></div><div class="job g2"><b>Data Engineer</b><span>Xây đường ống gom dữ liệu từ nhiều nguồn về một chỗ, sạch và đúng giờ.</span> <i>trang tuyển sinh</i></div><div class="job g2"><b>Data Scientist</b><span>Dựng mô hình dự đoán: khách nào sắp rời đi, món nào sắp hết hàng.</span> <i>trang tuyển sinh</i></div></div></div>
+  <div class="scroll"><table class="lines">
+    <thead><tr><th class="num">#</th><th>Mặt / tay</th><th>Trên màn hình</th><th>Lời thoại</th><th class="num">Giây</th></tr></thead>
+    <tbody><tr><td class="num">1</td><td><span class="chip">think</span><span class="chip">think</span></td><td>Thẻ tên ngành + kính lúp soi biểu đồ</td><td class="say">Khoa học dữ liệu: nghề thám tử, chỉ khác là hiện trường nằm trong một file Excel bốn triệu dòng.</td><td class="num">5.0</td></tr><tr><td class="num">2</td><td><span class="chip">grin</span><span class="chip">point_building</span></td><td>Thẻ job: Data Analyst + fx_exclaim</td><td class="say">Data Analyst là người trả lời câu hỏi của sếp bằng số liệu. Tháng này doanh thu tụt vì đâu? Vẽ biểu đồ ra, chỉ đúng thủ phạm.</td><td class="num">6.9</td></tr><tr><td class="num">3</td><td><span class="chip">neutral</span><span class="chip">spread</span></td><td>Thẻ job: Data Engineer + đường ống nối it_server</td><td class="say">Data Engineer thì xây đường ống: gom dữ liệu từ khắp nơi về một chỗ, sạch sẽ, đúng giờ. Không có bạn này thì hai bạn kia hết việc.</td><td class="num">7.2</td></tr><tr><td class="num">4</td><td><span class="chip">grin</span><span class="chip">point_building</span></td><td>Thẻ job: Data Scientist + quả cầu pha lê</td><td class="say">Data Scientist là người đoán tương lai có cơ sở: khách nào sắp bỏ đi, món nào sắp cháy hàng. Đoán trật thì gọi là mô hình cần cải thiện.</td><td class="num">7.4</td></tr><tr><td class="num">5</td><td><span class="chip">wink</span><span class="chip">hang</span></td><td>Hàng icon: ngân hàng, giỏ hàng, cột sóng</td><td class="say">Ngân hàng, sàn thương mại điện tử, nhà mạng đều cần. Chỗ nào có dữ liệu, chỗ đó có ghế.</td><td class="num">4.8</td></tr></tbody></table></div>
+  <p class="note">Nguồn nghề nghiệp: <a href="https://tuyensinh.uit.edu.vn/nganh-dao-tao/nganh-khoa-hoc-du-lieu">tuyensinh.uit.edu.vn/nganh-dao-tao/nganh-khoa-hoc-du-lieu</a></p>
+</section>
+<section class="scene panel" id="mmt">
+  <header><span class="tag g3">Hội hạ tầng &amp; bảo mật</span><h2>Mạng máy tính &amp; Truyền thông dữ liệu</h2>
+    <span class="time">4:49 → 5:33 · 44s</span></header>
+  <div class="meta">
+    <div><h3>Bối cảnh</h3><p><span class="chip">bg_server</span><br>Phòng máy chủ: hai dãy tủ rack đèn nhấp nháy, máng cáp trên trần, sàn nâng.</p></div>
+    <div><h3>Nhân vật</h3><p>Mũ bảo hộ kỹ thuật, cuộn cáp mạng vắt vai. Đây là ngành của Alex nên cho đứng tự tin nhất.</p></div>
+    <div><h3>Mảnh đã có</h3><p><span class="chip">it_router</span><span class="chip">it_server</span><span class="chip">it_cable</span><span class="chip">it_cloud_gear</span><span class="chip">it_headset</span><span class="chip">it_lock</span></p></div>
+    <div><h3>Cần vẽ thêm</h3><p><span class="chip">bg_server</span><span class="chip">mũ bảo hộ</span><span class="chip">cuộn cáp vắt vai</span></p></div>
+  </div>
+  <div><h3>Thẻ job hiện trên màn hình</h3><div class="jobs"><div class="job g3"><b>Network Engineer</b><span>Thiết kế, cấu hình, vận hành hệ thống mạng cho công ty, ngân hàng, nhà mạng.</span> <i>trang tuyển sinh</i></div><div class="job g3"><b>System Admin / Kỹ sư hạ tầng</b><span>Nuôi dàn máy chủ: cài đặt, cập nhật, sao lưu, theo dõi suốt ngày đêm.</span> <i>trang tuyển sinh</i></div><div class="job g3"><b>DevOps / Cloud Engineer</b><span>Đưa hệ thống lên đám mây và tự động hoá việc đưa phần mềm ra chạy.</span> <i>thực tế</i></div><div class="job g3"><b>IT Helpdesk</b><span>Tuyến đầu hỗ trợ người dùng: máy tính, mạng, tài khoản, máy in.</span> <i>thực tế</i></div><div class="job g3"><b>Security Engineer</b><span>Học thêm bảo mật rồi rẽ sang giữ an toàn cho hệ thống mạng.</span> <i>thực tế</i></div></div></div>
+  <div class="scroll"><table class="lines">
+    <thead><tr><th class="num">#</th><th>Mặt / tay</th><th>Trên màn hình</th><th>Lời thoại</th><th class="num">Giây</th></tr></thead>
+    <tbody><tr><td class="num">1</td><td><span class="chip">grin</span><span class="chip">yeah</span></td><td>Thẻ tên ngành + fx_sparkles</td><td class="say">Tới ngành ruột của mình rồi: Mạng máy tính và Truyền thông dữ liệu. Tụi mình là mấy đứa lo cho internet của bạn chạy, và bị réo tên mỗi khi nó không chạy.</td><td class="num">8.2</td></tr><tr><td class="num">2</td><td><span class="chip">neutral</span><span class="chip">point_building</span></td><td>Thẻ job: Network Engineer + it_router</td><td class="say">Network Engineer: thiết kế, cấu hình hệ thống mạng cho công ty, ngân hàng, nhà mạng. Router, switch, tường lửa, và rất nhiều sợi cáp.</td><td class="num">6.7</td></tr><tr><td class="num">3</td><td><span class="chip">neutral</span><span class="chip">spread</span></td><td>Thẻ job: System Admin + it_server</td><td class="say">System Admin với kỹ sư hạ tầng: nuôi dàn máy chủ. Cài đặt, cập nhật, sao lưu, canh cho nó sống khoẻ hai mươi bốn trên bảy.</td><td class="num">6.5</td></tr><tr><td class="num">4</td><td><span class="chip">grin</span><span class="chip">point_building</span></td><td>Thẻ job: DevOps / Cloud + it_cloud_gear</td><td class="say">DevOps, Cloud Engineer: đưa mọi thứ lên mây rồi tự động hoá hết. Dev viết code xong, bấm một nút là lên sóng. Bấm lộn nút thì cả công ty biết.</td><td class="num">7.8</td></tr><tr><td class="num">5</td><td><span class="chip">tired</span><span class="chip">phone*</span></td><td>Thẻ job: IT Helpdesk + it_headset</td><td class="say">IT Helpdesk: tuyến đầu. Câu thần chú của nghề là anh chị thử tắt đi mở lại chưa ạ. Và đáng sợ là nó hiệu quả thiệt.</td><td class="num">6.7</td></tr><tr><td class="num">6</td><td><span class="chip">wink</span><span class="chip">point_viewer</span></td><td>Thẻ job: Security + it_lock, mũi tên chỉ sang cảnh sau</td><td class="say">Học thêm bảo mật thì rẽ qua Security được luôn. Mà cái đó để ngành kế bên kể.</td><td class="num">5.0</td></tr></tbody></table></div>
+  <p class="note">Nguồn nghề nghiệp: <a href="https://tuyensinh.uit.edu.vn/nganh-dao-tao/nganh-mang-may-tinh-truyen-thong-du-lieu">tuyensinh.uit.edu.vn/nganh-dao-tao/nganh-mang-may-tinh-truyen-thong-du-lieu</a></p>
+</section>
+<section class="scene panel" id="attt">
+  <header><span class="tag g3">Hội hạ tầng &amp; bảo mật</span><h2>An toàn thông tin</h2>
+    <span class="time">5:33 → 6:11 · 38s</span></header>
+  <div class="meta">
+    <div><h3>Bối cảnh</h3><p><span class="chip">bg_soc</span><br>Phòng giám sát an ninh mạng: tối, một tường màn hình, bản đồ thế giới có các đường tấn công.</p></div>
+    <div><h3>Nhân vật</h3><p>Mũ trắng (chơi chữ white hat) + kính đen.</p></div>
+    <div><h3>Mảnh đã có</h3><p><span class="chip">it_lock</span><span class="chip">it_shield</span><span class="chip">it_bug</span><span class="chip">it_trophy</span><span class="chip">fx_exclaim</span><span class="chip">fx_anger</span></p></div>
+    <div><h3>Cần vẽ thêm</h3><p><span class="chip">bg_soc</span><span class="chip">mũ trắng</span><span class="chip">kính đen</span><span class="chip">lá cờ flag</span></p></div>
+  </div>
+  <div><h3>Thẻ job hiện trên màn hình</h3><div class="jobs"><div class="job g3"><b>Pentester</b><span>Tấn công thử hệ thống theo hợp đồng để tìm lỗ hổng, rồi viết báo cáo cho bên kia vá.</span> <i>thực tế</i></div><div class="job g3"><b>SOC Analyst</b><span>Trực phòng giám sát, đọc cảnh báo, điều tra khi có dấu hiệu bất thường.</span> <i>thực tế</i></div><div class="job g3"><b>Ứng cứu sự cố / Điều tra số</b><span>Khi đã bị tấn công: khoanh vùng, dọn dẹp, lần dấu vết kẻ xâm nhập.</span> <i>trang tuyển sinh</i></div><div class="job g3"><b>Kỹ sư bảo mật hệ thống</b><span>Thiết kế và dựng hệ thống mạng an toàn cho cơ quan, doanh nghiệp.</span> <i>trang tuyển sinh</i></div></div></div>
+  <div class="scroll"><table class="lines">
+    <thead><tr><th class="num">#</th><th>Mặt / tay</th><th>Trên màn hình</th><th>Lời thoại</th><th class="num">Giây</th></tr></thead>
+    <tbody><tr><td class="num">1</td><td><span class="chip">wink</span><span class="chip">hang</span></td><td>Thẻ tên ngành + mũ trắng rơi xuống đầu</td><td class="say">An toàn thông tin: ngành duy nhất mà đi hack là được trả lương. Miễn là có hợp đồng.</td><td class="num">4.5</td></tr><tr><td class="num">2</td><td><span class="chip">grin</span><span class="chip">point_building</span></td><td>Thẻ job: Pentester + it_bug</td><td class="say">Pentester: được công ty thuê để tấn công chính công ty đó. Tìm ra lỗ hổng trước khi kẻ xấu tìm ra, rồi viết báo cáo cho người ta vá.</td><td class="num">7.4</td></tr><tr><td class="num">3</td><td><span class="chip">neutral</span><span class="chip">spread</span></td><td>Thẻ job: SOC Analyst + tường màn hình, fx_exclaim</td><td class="say">SOC Analyst: ngồi phòng giám sát, canh cảnh báo suốt ngày đêm. Giống bảo vệ toà nhà, nhưng toà nhà là hệ thống mạng.</td><td class="num">6.1</td></tr><tr><td class="num">4</td><td><span class="chip">think</span><span class="chip">think</span></td><td>Thẻ job: Ứng cứu sự cố + dấu chân trên sàn</td><td class="say">Ứng cứu sự cố với điều tra số: lỡ bị hack rồi thì ai vô dọn, lần theo dấu vết, tìm xem kẻ gian vô bằng cửa nào.</td><td class="num">6.7</td></tr><tr><td class="num">5</td><td><span class="chip">grin</span><span class="chip">yeah</span></td><td>it_trophy + lá cờ flag</td><td class="say">Sinh viên ngành này hay đi thi CTF, giải đấu hack có luật. Kiểu thể thao điện tử, nhưng chiến lợi phẩm là một dòng chữ gọi là flag.</td><td class="num">7.2</td></tr><tr><td class="num">6</td><td><span class="chip">nervous</span><span class="chip">hang_shake</span></td><td>it_shield</td><td class="say">Nghề này, hệ thống yên bình thì không ai nhớ tới bạn. Có biến thì ai cũng nhớ.</td><td class="num">4.8</td></tr></tbody></table></div>
+  <p class="note">Nguồn nghề nghiệp: <a href="https://tuyensinh.uit.edu.vn/nganh-dao-tao/nganh-an-toan-thong-tin">tuyensinh.uit.edu.vn/nganh-dao-tao/nganh-an-toan-thong-tin</a></p>
+</section>
+<section class="scene panel" id="ktmt">
+  <header><span class="tag g4">Hội phần cứng</span><h2>Kỹ thuật máy tính</h2>
+    <span class="time">6:11 → 6:46 · 35s</span></header>
+  <div class="meta">
+    <div><h3>Bối cảnh</h3><p><span class="chip">bg_workshop</span><br>Xưởng điện tử: bàn thợ, bo mạch, mỏ hàn bốc khói, xe robot nhỏ chạy ngang.</p></div>
+    <div><h3>Nhân vật</h3><p>Kính bảo hộ đẩy lên trán, tay cầm mỏ hàn.</p></div>
+    <div><h3>Mảnh đã có</h3><p><span class="chip">it_chip</span><span class="chip">it_cable</span><span class="chip">it_laptop</span><span class="chip">fx_puff</span><span class="chip">fx_boom</span></p></div>
+    <div><h3>Cần vẽ thêm</h3><p><span class="chip">bg_workshop</span><span class="chip">kính bảo hộ</span><span class="chip">mỏ hàn</span><span class="chip">xe robot</span><span class="chip">máy giặt / xe hơi tí hon</span></p></div>
+  </div>
+  <div><h3>Thẻ job hiện trên màn hình</h3><div class="jobs"><div class="job g4"><b>Embedded Engineer (phần mềm nhúng)</b><span>Viết chương trình chạy trong thiết bị: đồ gia dụng, xe hơi, máy công nghiệp, thiết bị y tế.</span> <i>trang tuyển sinh</i></div><div class="job g4"><b>IoT Engineer</b><span>Gắn cảm biến, nối mạng cho đồ vật, đưa dữ liệu về hệ thống.</span> <i>trang tuyển sinh</i></div><div class="job g4"><b>Kỹ sư thiết kế bo mạch / Robot</b><span>Thiết kế mạch điện tử, phần cứng, hệ thống robot.</span> <i>trang tuyển sinh</i></div></div></div>
+  <div class="scroll"><table class="lines">
+    <thead><tr><th class="num">#</th><th>Mặt / tay</th><th>Trên màn hình</th><th>Lời thoại</th><th class="num">Giây</th></tr></thead>
+    <tbody><tr><td class="num">1</td><td><span class="chip">grin</span><span class="chip">spread</span></td><td>Thẻ tên ngành + xe robot chạy ngang</td><td class="say">Kỹ thuật máy tính: nơi phần mềm gặp phần cứng. Dân ngành này viết code xong là có cái gì đó nhúc nhích ngoài đời thật.</td><td class="num">6.1</td></tr><tr><td class="num">2</td><td><span class="chip">neutral</span><span class="chip">point_building</span></td><td>Thẻ job: Embedded Engineer + máy giặt, xe hơi</td><td class="say">Nghề đông nhất là kỹ sư phần mềm nhúng: viết chương trình chạy trong máy giặt, xe hơi, máy đo huyết áp. Mấy thứ không có màn hình để hiện thông báo lỗi.</td><td class="num">7.6</td></tr><tr><td class="num">3</td><td><span class="chip">grin</span><span class="chip">point_building</span></td><td>Thẻ job: IoT Engineer + sóng wifi</td><td class="say">Rồi kỹ sư IoT: gắn cảm biến, nối mạng cho đồ vật. Nhà thông minh, nông trại thông minh, cái gì cũng thông minh, trừ lúc mất wifi.</td><td class="num">7.2</td></tr><tr><td class="num">4</td><td><span class="chip">nervous</span><span class="chip">hang_shake</span></td><td>Thẻ job: Thiết kế bo mạch + fx_puff bốc khói</td><td class="say">Thích cứng hơn nữa thì thiết kế bo mạch, làm robot. Sai một dòng code thì sửa. Sai một đường mạch thì đặt in lại, rồi chờ hai tuần.</td><td class="num">6.9</td></tr><tr><td class="num">5</td><td><span class="chip">wink</span><span class="chip">hang</span></td><td>Alex giơ bo mạch lên</td><td class="say">Bù lại, lúc khoe sản phẩm, bạn cầm nó lên được. Dân phần mềm chỉ gửi được cái link.</td><td class="num">4.5</td></tr></tbody></table></div>
+  <p class="note">Nguồn nghề nghiệp: <a href="https://tuyensinh.uit.edu.vn/nganh-dao-tao/nganh-ky-thuat-may-tinh">tuyensinh.uit.edu.vn/nganh-dao-tao/nganh-ky-thuat-may-tinh</a></p>
+</section>
+<section class="scene panel" id="tkvm">
+  <header><span class="tag g4">Hội phần cứng</span><h2>Thiết kế vi mạch</h2>
+    <span class="time">6:46 → 7:20 · 34s</span></header>
+  <div class="meta">
+    <div><h3>Bối cảnh</h3><p><span class="chip">bg_cleanroom</span><br>Phòng sạch: tường trắng, đèn vàng, một tấm wafer tròn lấp lánh trên bệ.</p></div>
+    <div><h3>Nhân vật</h3><p>Mũ trùm phòng sạch + khẩu trang kéo xuống cằm.</p></div>
+    <div><h3>Mảnh đã có</h3><p><span class="chip">it_chip</span><span class="chip">it_bug</span><span class="chip">fx_sparkles</span><span class="chip">fx_sweat</span></p></div>
+    <div><h3>Cần vẽ thêm</h3><p><span class="chip">bg_cleanroom</span><span class="chip">mũ trùm phòng sạch</span><span class="chip">tấm wafer</span><span class="chip">bàn xếp hình linh kiện</span></p></div>
+  </div>
+  <div><h3>Thẻ job hiện trên màn hình</h3><div class="jobs"><div class="job g4"><b>Kỹ sư thiết kế số (Digital Design)</b><span>Mô tả mạch logic của con chip bằng ngôn ngữ mô tả phần cứng.</span> <i>trang tuyển sinh</i></div><div class="job g4"><b>Kỹ sư kiểm chứng (Verification)</b><span>Mô phỏng, thử đủ mọi tình huống để bắt lỗi trước khi sản xuất.</span> <i>trang tuyển sinh</i></div><div class="job g4"><b>Kỹ sư Physical Design</b><span>Sắp đặt và nối dây linh kiện trên miếng silicon sao cho vừa, nhanh, mát.</span> <i>trang tuyển sinh</i></div></div></div>
+  <div class="scroll"><table class="lines">
+    <thead><tr><th class="num">#</th><th>Mặt / tay</th><th>Trên màn hình</th><th>Lời thoại</th><th class="num">Giây</th></tr></thead>
+    <tbody><tr><td class="num">1</td><td><span class="chip">surprised</span><span class="chip">spread</span></td><td>Thẻ tên ngành + it_chip phóng to</td><td class="say">Thiết kế vi mạch, ngành mới và đang được nhắc tên rất nhiều. Làm ra con chip: thứ nhỏ bằng móng tay mà chứa hàng tỉ linh kiện.</td><td class="num">6.5</td></tr><tr><td class="num">2</td><td><span class="chip">grin</span><span class="chip">point_building</span></td><td>Thẻ job: Digital Design</td><td class="say">Kỹ sư thiết kế số viết ra mạch logic bằng code. Đúng rồi, phần cứng mà cũng viết bằng code. Chạy đâu cũng không thoát.</td><td class="num">5.8</td></tr><tr><td class="num">3</td><td><span class="chip">think</span><span class="chip">think</span></td><td>Thẻ job: Verification + it_bug</td><td class="say">Kỹ sư kiểm chứng: tìm lỗi trước khi đem chip đi sản xuất. Vì con chip lỗi mà đã ra lò thì không có bản cập nhật nào cứu nổi.</td><td class="num">6.9</td></tr><tr><td class="num">4</td><td><span class="chip">neutral</span><span class="chip">point_building</span></td><td>Thẻ job: Physical Design + bàn xếp hình</td><td class="say">Kỹ sư Physical Design: xếp hàng tỉ linh kiện đó lên một miếng silicon sao cho vừa chỗ, chạy nhanh, không nóng. Xếp hình cấp độ cuối.</td><td class="num">7.4</td></tr><tr><td class="num">5</td><td><span class="chip">nervous</span><span class="chip">hang_shake</span></td><td>Lịch đếm ngược: TAPE-OUT + fx_sweat</td><td class="say">Đặc sản của ngành là ngày tape-out: ngày chốt thiết kế gửi đi nhà máy. Trước ngày đó, cả đội không ai dám thở mạnh.</td><td class="num">6.3</td></tr></tbody></table></div>
+  <p class="note">Nguồn nghề nghiệp: <a href="https://tuyensinh.uit.edu.vn/nganh-dao-tao/nganh-thiet-ke-vi-mach">tuyensinh.uit.edu.vn/nganh-dao-tao/nganh-thiet-ke-vi-mach</a></p>
+</section>
+<section class="scene panel" id="tmdt">
+  <header><span class="tag g5">Hội kinh doanh &amp; sáng tạo</span><h2>Thương mại điện tử</h2>
+    <span class="time">7:20 → 7:56 · 37s</span></header>
+  <div class="meta">
+    <div><h3>Bối cảnh</h3><p><span class="chip">bg_warehouse</span><br>Kho hàng: kệ thùng carton, băng chuyền; một góc dựng điện thoại + đèn tròn để livestream.</p></div>
+    <div><h3>Nhân vật</h3><p>Nón lưỡi trai + tạp dề đóng hàng, tay ôm thùng carton.</p></div>
+    <div><h3>Mảnh đã có</h3><p><span class="chip">it_phone</span><span class="chip">it_money</span><span class="chip">it_laptop</span><span class="chip">fx_heart</span><span class="chip">fx_fire</span><span class="chip">fx_zzz</span></p></div>
+    <div><h3>Cần vẽ thêm</h3><p><span class="chip">bg_warehouse</span><span class="chip">nón lưỡi trai + tạp dề</span><span class="chip">thùng carton</span><span class="chip">đèn tròn livestream</span></p></div>
+  </div>
+  <div><h3>Thẻ job hiện trên màn hình</h3><div class="jobs"><div class="job g5"><b>Chuyên viên vận hành sàn</b><span>Lo gian hàng, tồn kho, khuyến mãi, đơn hàng trên các sàn và website.</span> <i>thực tế</i></div><div class="job g5"><b>Digital Marketing</b><span>Chạy quảng cáo, làm SEO, đo hiệu quả từng chiến dịch.</span> <i>trang tuyển sinh</i></div><div class="job g5"><b>Phân tích nghiệp vụ hệ thống bán hàng</b><span>Thiết kế luồng mua hàng, thanh toán, giao nhận cho hệ thống online.</span> <i>trang tuyển sinh</i></div><div class="job g5"><b>Tự kinh doanh online</b><span>Mở shop của riêng mình. Trang tuyển sinh có ghi hẳn hướng này.</span> <i>trang tuyển sinh</i></div></div></div>
+  <div class="scroll"><table class="lines">
+    <thead><tr><th class="num">#</th><th>Mặt / tay</th><th>Trên màn hình</th><th>Lời thoại</th><th class="num">Giây</th></tr></thead>
+    <tbody><tr><td class="num">1</td><td><span class="chip">grin</span><span class="chip">phone*</span></td><td>Thẻ tên ngành + thông báo chốt đơn lúc 0 giờ</td><td class="say">Thương mại điện tử: ngành giải thích vì sao nửa đêm bạn vẫn chốt đơn.</td><td class="num">3.7</td></tr><tr><td class="num">2</td><td><span class="chip">neutral</span><span class="chip">spread</span></td><td>Chia đôi màn hình: Kinh doanh | Công nghệ</td><td class="say">Học một nửa kinh doanh, một nửa công nghệ: xây và vận hành hệ thống bán hàng online, phân tích khách hàng, marketing số.</td><td class="num">6.3</td></tr><tr><td class="num">3</td><td><span class="chip">tired</span><span class="chip">hang</span></td><td>Thẻ job: Vận hành sàn + lịch ngày đôi, fx_zzz</td><td class="say">Chuyên viên vận hành sàn: lo gian hàng, tồn kho, khuyến mãi, đơn hàng. Ngày đôi là ngày hội của bạn, và cũng là ngày bạn không ngủ.</td><td class="num">6.5</td></tr><tr><td class="num">4</td><td><span class="chip">think</span><span class="chip">think</span></td><td>Thẻ job: Digital Marketing + fx_fire</td><td class="say">Digital Marketing: chạy quảng cáo, làm SEO, đo từng cú click. Nghề mà câu em thấy cái này sẽ viral phải kèm theo số liệu.</td><td class="num">7.4</td></tr><tr><td class="num">5</td><td><span class="chip">grin</span><span class="chip">point_building</span></td><td>Thẻ job: Phân tích nghiệp vụ + đường đi của đơn hàng</td><td class="say">Phân tích nghiệp vụ: thiết kế cả luồng, từ lúc bạn bấm mua tới lúc shipper gọi em tới rồi nha.</td><td class="num">5.2</td></tr><tr><td class="num">6</td><td><span class="chip">wink</span><span class="chip">hang</span></td><td>Thẻ job: Tự kinh doanh + it_money</td><td class="say">Hoặc tự mở shop luôn. Cái này trường ghi hẳn trong mục cơ hội việc làm, mình không bịa.</td><td class="num">4.5</td></tr></tbody></table></div>
+  <p class="note">Nguồn nghề nghiệp: <a href="https://tuyensinh.uit.edu.vn/nganh-dao-tao/nganh-thuong-mai-dien-tu">tuyensinh.uit.edu.vn/nganh-dao-tao/nganh-thuong-mai-dien-tu</a></p>
+</section>
+<section class="scene panel" id="ttdpt">
+  <header><span class="tag g5">Hội kinh doanh &amp; sáng tạo</span><h2>Truyền thông đa phương tiện</h2>
+    <span class="time">7:56 → 8:38 · 42s</span></header>
+  <div class="meta">
+    <div><h3>Bối cảnh</h3><p><span class="chip">bg_studio</span><br>Studio quay: phông xanh, hai đèn softbox, máy quay trên chân, bảng clap.</p></div>
+    <div><h3>Nhân vật</h3><p>Mũ beret, tay cầm bảng clap.</p></div>
+    <div><h3>Mảnh đã có</h3><p><span class="chip">it_phone</span><span class="chip">it_laptop</span><span class="chip">fx_notes</span><span class="chip">fx_heart</span><span class="chip">fx_sparkles</span></p></div>
+    <div><h3>Cần vẽ thêm</h3><p><span class="chip">bg_studio</span><span class="chip">mũ beret</span><span class="chip">bảng clap</span><span class="chip">máy quay</span><span class="chip">bảng vẽ điện tử</span></p></div>
+  </div>
+  <div><h3>Thẻ job hiện trên màn hình</h3><div class="jobs"><div class="job g5"><b>Thiết kế đa phương tiện</b><span>Làm đồ hoạ, dựng video, làm hình ảnh cho game và sản phẩm số.</span> <i>trang tuyển sinh</i></div><div class="job g5"><b>Chuyên viên nội dung số / mạng xã hội</b><span>Lên chiến lược và sản xuất nội dung cho các kênh truyền thông.</span> <i>trang tuyển sinh</i></div><div class="job g5"><b>Chuyên viên MarTech</b><span>Dùng công cụ và dữ liệu để đo, hiểu khán giả và tối ưu chiến dịch.</span> <i>trang tuyển sinh</i></div></div></div>
+  <div class="scroll"><table class="lines">
+    <thead><tr><th class="num">#</th><th>Mặt / tay</th><th>Trên màn hình</th><th>Lời thoại</th><th class="num">Giây</th></tr></thead>
+    <tbody><tr><td class="num">1</td><td><span class="chip">surprised</span><span class="chip">spread</span></td><td>Thẻ tên ngành + bảng clap đập</td><td class="say">Và ngành em út: Truyền thông đa phương tiện. Trường công nghệ mà dạy làm truyền thông thì khác gì? Khác ở chỗ có code, có dữ liệu, có AI đi kèm.</td><td class="num">7.6</td></tr><tr><td class="num">2</td><td><span class="chip">grin</span><span class="chip">point_building</span></td><td>Thẻ job: Thiết kế đa phương tiện + bảng vẽ</td><td class="say">Hướng thiết kế: làm đồ hoạ, dựng video, làm hình cho game. Người biến một ý tưởng thành thứ người ta chịu dừng lại coi.</td><td class="num">6.3</td></tr><tr><td class="num">3</td><td><span class="chip">neutral</span><span class="chip">phone*</span></td><td>Thẻ job: Nội dung số + fx_heart bay lên</td><td class="say">Hướng nội dung số: lên chiến lược, sản xuất nội dung cho mạng xã hội. Đúng, có người được trả lương để lướt xu hướng, miễn là có báo cáo.</td><td class="num">6.9</td></tr><tr><td class="num">4</td><td><span class="chip">think</span><span class="chip">think</span></td><td>Thẻ job: MarTech + biểu đồ người xem tụt dần</td><td class="say">Hướng MarTech, công nghệ marketing: dùng công cụ với dữ liệu để biết ai đang coi, và coi tới giây thứ mấy thì bỏ.</td><td class="num">6.5</td></tr><tr><td class="num">5</td><td><span class="chip">wink</span><span class="chip">point_viewer</span></td><td>Lộ hậu trường: khung dây nhân vật + dòng code Python</td><td class="say">Nói đâu xa, mình học Mạng mà vẫn có môn Công nghệ Truyền thông đa phương tiện, và cái video này chính là bài tập môn đó, nhân vật cử động bằng code Python hẳn hoi. Thấy chưa, các ngành ở UIT ít nhiều đều dính nhau. Coi như vừa giới thiệu ngành, vừa nộp bài.</td><td class="num">13.7</td></tr></tbody></table></div>
+  <p class="note">Nguồn nghề nghiệp: <a href="https://tuyensinh.uit.edu.vn/nganh-dao-tao/nganh-truyen-thong-da-phuong-tien">tuyensinh.uit.edu.vn/nganh-dao-tao/nganh-truyen-thong-da-phuong-tien</a></p>
+</section>
+<section class="scene panel" id="ket">
+  <header><span class="tag g0">Mở đầu &amp; kết</span><h2>Kết</h2>
+    <span class="time">8:38 → 9:04 · 25s</span></header>
+  <div class="meta">
+    <div><h3>Bối cảnh</h3><p><span class="chip">bg_road (đã có)</span><br>Quay lại sân trường của INTRO, trời ngả chiều: pha màu cam vào lớp trời.</p></div>
+    <div><h3>Nhân vật</h3><p>Áo polo như INTRO, không mũ.</p></div>
+    <div><h3>Mảnh đã có</h3><p><span class="chip">bg_road</span><span class="chip">bld_tower</span><span class="chip">cloud_1..3</span><span class="chip">fx_sparkles</span><span class="chip">fx_heart</span></p></div>
+    <div><h3>Cần vẽ thêm</h3><p><span class="chip">không cần vẽ thêm</span></p></div>
+  </div>
+  
+  <div class="scroll"><table class="lines">
+    <thead><tr><th class="num">#</th><th>Mặt / tay</th><th>Trên màn hình</th><th>Lời thoại</th><th class="num">Giây</th></tr></thead>
+    <tbody><tr><td class="num">1</td><td><span class="chip">neutral</span><span class="chip">spread</span></td><td>12 thẻ ngành bay về xếp thành hàng</td><td class="say">Rồi, mười hai ngành, mấy chục cái ghế. Nghe xong mà vẫn chưa biết chọn gì thì cũng bình thường. Hồi lớp mười hai mình cũng y chang vậy.</td><td class="num">6.7</td></tr><tr><td class="num">2</td><td><span class="chip">think</span><span class="chip">think</span></td><td>Một cái ghế xoay + đồng hồ 8 tiếng</td><td class="say">Mẹo nhỏ: đừng chọn theo tên ngành nghe kêu. Coi cái ghế nào làm bạn nghĩ ờ, ngồi đây tám tiếng một ngày chắc chịu được, rồi lần ngược lại ngành.</td><td class="num">7.2</td></tr><tr><td class="num">3</td><td><span class="chip">grin</span><span class="chip">point_viewer</span></td><td>Mũi tên nối chéo giữa các ngành</td><td class="say">Và nhớ là ngành chỉ là cửa vô. Dân Mạng đi làm lập trình, dân phần mềm rẽ qua dữ liệu, chuyện thường ngày ở huyện.</td><td class="num">6.1</td></tr><tr><td class="num">4</td><td><span class="chip">wink</span><span class="chip">wave</span></td><td>fx_sparkles + chữ UIT</td><td class="say">Mình là Alex. Hẹn gặp ở UIT, hoặc ở một cái ghế nào đó. Bái bai!</td><td class="num">4.5</td></tr></tbody></table></div>
+  
+</section>
+
+<section class="panel">
+  <h2>Ghi chú dựng hình</h2>
+  <ul>
+    <li><b>Vì sao không đổi áo.</b> Các mảnh tay của nhân vật có sẵn phần tay áo polo đen viền đỏ. Đổi áo thì phải vẽ lại cả thân lẫn toàn bộ bộ tay.
+    Mũ, kính, đồ đeo cổ và đồ cầm tay chỉ là một lớp hình đặt thêm lên rig hiện có.</li>
+    <li><b>Dáng tay mới.</b> Dáng có dấu * chưa có trong bảng POSES: phone* dùng mảnh tay cầm điện thoại đã cắt sẵn, pointer* dùng mảnh tay cầm que chỉ sẽ vẽ thêm. Các dáng còn lại dùng nguyên của INTRO.</li>
+    <li><b>Chuyển cảnh.</b> Cuối mỗi cảnh Alex nhún rồi nhảy vọt lên khỏi khung; đầu cảnh sau Alex rơi xuống, đáp đất có bụi và khung hình rung nhẹ,
+    lúc đó đã đổi phụ kiện. Làm bằng code với fx_speedlines và fx_puff có sẵn, trong CapCut chỉ cần cắt thẳng hai clip.</li>
+    <li><b>Thẻ job.</b> Vẽ bằng code giống thẻ "12 NGÀNH", font Be Vietnam Pro: tên job to, một dòng mô tả nhỏ bên dưới.</li>
+    <li><b>Nền.</b> Cần 11 nền mới: bg_classroom, bg_cleanroom, bg_dataroom, bg_lab, bg_meeting, bg_office, bg_server, bg_soc, bg_studio, bg_warehouse, bg_workshop. Nền bg_office và bg_lab mỗi cái dùng cho hai ngành.
+    Muốn tiết kiệm hơn có thể gộp bg_dataroom vào bg_lab, bg_soc vào bg_server, bg_cleanroom vào bg_workshop, còn 8 nền.</li>
+    <li><b>Cách vẽ nền.</b> Giống bg_road: ChatGPT vẽ kín khung 16:9, cùng nét viền đậm, chừa trống một phần ba bên trái cho nhân vật và góc trên cho thẻ job.</li>
+  </ul>
+  <h3>Phụ kiện theo ngành</h3>
+  <ul><li><b>Kỹ thuật phần mềm:</b> Tai nghe chụp tai vắt cổ, tay cầm ly cà phê.</li><li><b>Hệ thống thông tin:</b> Cà vạt + thẻ nhân viên đeo cổ.</li><li><b>Công nghệ thông tin:</b> Thắt lưng đồ nghề đa năng; đoạn Việt Nhật đổi sang băng đô Nhật.</li><li><b>Khoa học máy tính:</b> Kính gọng tròn, tay cầm phấn.</li><li><b>Trí tuệ nhân tạo:</b> Đứng cạnh robot nhỏ (robot bắt chước dáng tay của Alex).</li><li><b>Khoa học dữ liệu:</b> Mũ thám tử + kính lúp.</li><li><b>Mạng máy tính &amp; Truyền thông dữ liệu:</b> Mũ bảo hộ kỹ thuật, cuộn cáp mạng vắt vai. Đây là ngành của Alex nên cho đứng tự tin nhất.</li><li><b>An toàn thông tin:</b> Mũ trắng (chơi chữ white hat) + kính đen.</li><li><b>Kỹ thuật máy tính:</b> Kính bảo hộ đẩy lên trán, tay cầm mỏ hàn.</li><li><b>Thiết kế vi mạch:</b> Mũ trùm phòng sạch + khẩu trang kéo xuống cằm.</li><li><b>Thương mại điện tử:</b> Nón lưỡi trai + tạp dề đóng hàng, tay ôm thùng carton.</li><li><b>Truyền thông đa phương tiện:</b> Mũ beret, tay cầm bảng clap.</li></ul>
+</section>
+
+<section class="panel">
+  <h2>Nguồn và độ tin cậy</h2>
+  <ul>
+    <li><b>Số ngành và số chương trình.</b> Lời thoại và thẻ trên màn hình chỉ nói "mười hai ngành, nhiều chương trình khác nhau", không nêu con số chương trình.
+    Để tham khảo: bảng điểm chuẩn 2026 của trường có 19 mã xét tuyển có điểm chuẩn (12 chương trình chuẩn, 5 chương trình dạy bằng tiếng Anh, 1 tiên tiến, 1 Việt Nhật),
+    ngoài ra còn 1 mã cho sinh viên quốc tế và 3 chương trình liên kết quốc tế tuyển riêng, nên con số tuỳ cách đếm.
+    Nguồn: <a href="https://tuyensinh.uit.edu.vn/diem-chuan-cua-truong-dai-hoc-cong-nghe-thong-tin-dhqg-hcm-qua-cac-nam">bảng điểm chuẩn qua các năm</a>.</li>
+    <li>Danh sách ngành, hướng đào tạo và mục cơ hội việc làm lấy từ trang tuyển sinh của trường, tra ngày 23/11/2026:
+    <a href="https://tuyensinh.uit.edu.vn/nganh-dao-tao">tuyensinh.uit.edu.vn/nganh-dao-tao</a>. Link từng ngành nằm cuối mỗi cảnh.</li>
+    <li>Thẻ job ghi <span class="chip">trang tuyển sinh</span> là vị trí trường có nêu (mình đổi sang tên gọi quen dùng trong ngành).
+    Thẻ ghi <span class="chip">thực tế</span> là vị trí mình bổ sung theo thị trường việc làm, trong đó DevOps, IT Helpdesk, Security của ngành Mạng là theo gợi ý của bạn.</li>
+    <li>Phần mô tả "làm gì" và các câu đùa là mình viết, không phải lời của trường.</li>
+    <li>Trang tuyển sinh không ghi năm mở ngành Truyền thông đa phương tiện, nên chữ "ngành em út" là suy từ đường dẫn chương trình đào tạo (khoá 2025). Nên kiểm tra lại.</li>
+  </ul>
+</section>
+</div>
+</body></html>
