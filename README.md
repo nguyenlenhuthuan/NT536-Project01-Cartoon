@@ -12,6 +12,8 @@
 
 1920×1080 · 30 fps · 9 phút 38 giây · 16 cảnh · ~4.700 dòng Python
 
+### ▶ [Xem / tải video hoàn chỉnh](https://github.com/nguyenlenhuthuan/NT536-Project01-Cartoon/releases/latest)
+
 ![Một số khung hình trong video](docs/images/screenshots.jpg)
 
 </div>
